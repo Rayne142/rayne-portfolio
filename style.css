@@ -625,6 +625,32 @@ img {
     transition: transform 0.5s ease;
 }
 
+.project-type-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e9efeb;
+}
+
+.project-type-wordmark {
+    color: #253d35;
+    font-family: var(--font-en);
+    font-size: clamp(42px, 6vw, 68px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.iwish-page-wordmark {
+    margin: 28px 0 12px;
+    color: #253d35;
+    font-family: var(--font-en);
+    font-size: clamp(56px, 9vw, 96px);
+    font-weight: 800;
+    letter-spacing: 0.035em;
+    line-height: 1.1;
+    text-align: center;
+}
+
 .work-list-card:hover .work-list-cover img {
     transform: scale(1.05);
 }
