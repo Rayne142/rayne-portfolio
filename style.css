@@ -605,7 +605,7 @@ img {
     position: relative;
     width: 300px;
     flex-shrink: 0;
-    background: #3B435F;
+    background: #fff;
     /* min-height 而非 height：flex 行默认 align-items:stretch，
        用 min-height 才能让封面随卡片高度一起拉伸，
        否则正文比 200px 高时封面下方会露出白边 */
@@ -629,11 +629,11 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #3B435F;
+    background: #fff;
 }
 
 .project-type-wordmark {
-    color: #fff;
+    color: #253d35;
     font-family: var(--font-en);
     font-size: clamp(42px, 6vw, 68px);
     font-weight: 800;
