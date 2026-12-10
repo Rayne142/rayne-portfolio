@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TNW、IWish 与 IF 的项目演进报告：从双世界生存玩法，到多年居民社会，再到小说人物因果与叙事验证。">
+    <title>TNW · IWish · IF 项目演进报告 | Rayne-portfolio</title>
+    <link rel="stylesheet" href="style.css?v=20261210a">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Rayne</a>
+            <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">首页</a></li>
+                <li><a href="portfolio.html" class="nav-link">作品集</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="article-header">
+        <div class="container">
+            <div class="article-tags">
+                <span class="article-tag">TNW</span>
+                <span class="article-tag">IWish</span>
+                <span class="article-tag">IF</span>
+            </div>
+            <h1>从开放世界玩法到人物叙事验证</h1>
+            <div class="article-meta">
+                <span><i class="far fa-file-alt"></i> 项目演进与实现报告</span>
+                <span><i class="far fa-calendar"></i> 更新于 2026/12/10</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="article-layout">
+        <aside class="article-toc" id="articleToc">
+            <div class="article-toc-title"><i class="fas fa-list-ul"></i> 报告目录</div>
+            <nav class="article-toc-nav">
+                <a href="#summary" class="toc-h2">项目主线</a>
+                <a href="#progression" class="toc-h3">三阶段递进</a>
+                <a href="#loop" class="toc-h3">共同的运行闭环</a>
+                <a href="#tnw" class="toc-h2">TNW 双世界原型</a>
+                <a href="#iwish" class="toc-h2">IWish 多年模拟</a>
+                <a href="#history" class="toc-h3">持续模拟与修复</a>
+                <a href="#if" class="toc-h2">IF 人物叙事实验</a>
+                <a href="#evidence" class="toc-h3">原文回放结果</a>
+                <a href="#problems" class="toc-h2">问题定位与处理</a>
+                <a href="#results" class="toc-h2">当前成果与边界</a>
+                <a href="#links" class="toc-h2">试玩与实时展示</a>
+            </nav>
+        </aside>
+
+        <article class="article-content">
+            <section class="echo-showcase">
+                <h2 class="showcase-title" id="summary">项目主线：让人物选择留下真实后果</h2>
+                <p class="showcase-intro">这三个阶段围绕同一个问题逐步深入：怎样让 Agent 根据自己的经历、性格、关系和眼前信息作出选择，让选择经过世界规则执行，留下可追溯的后果，再由人物视角讲述。TNW 建立可玩的双世界与赛事循环，IWish 把居民放进多年连续生活，IF 则用小说原文和新场景检验人物行为与叙事是否有因果。</p>
+
+                <figure class="echo-figure echo-kv-hero">
+                    <img src="img/ainative-practice/cover.webp" alt="TNW、IWish 与 IF 从世界玩法到人物叙事的项目演进">
+                    <figcaption>可玩世界 → 连续居民历史 → 小说人物因果与叙事检验</figcaption>
+                </figure>
+
+                <div class="project-cta" id="links">
+                    <a href="http://127.0.0.1:8787/public/" target="_blank" rel="noopener noreferrer"><i class="fas fa-chart-line"></i> IWish / IF 实时叙事展示</a>
+                    <a href="https://zaohua.qq.com/app/share.html?game_id=01a1d526-e287-7956-92ba-d031d6e84242" target="_blank" rel="noopener noreferrer"><i class="fas fa-gamepad"></i> TNW 造化工坊试玩</a>
+                </div>
+                <p class="link-note">IWish / IF 展示入口连接本机 8787 服务，需服务正在运行时访问。TNW 试玩链接为造化工坊公开页面。</p>
+
+                <h3 id="progression">三阶段递进</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead><tr><th>阶段</th><th>要验证的问题</th><th>形成的能力</th><th>当前证据</th></tr></thead>
+                        <tbody>
+                            <tr><td>TNW</td><td>两个世界、赛事和观战能否组成可玩的循环</td><td>家园与竞技场、身份连续、规则裁决、信息隔离、Ghost 与 SC</td><td>早期运行、自动化测试、构建及实机验收有记录；早期默认仍是行为树，LLM 为可选接入</td></tr>
+                            <tr><td>IWish</td><td>居民能否在多年生活中记忆、求生、互动并形成社会历史</td><td>连续生命周期、个人记忆、关系、LLM 决策、事件账本、SC 与人物叙事</td><td>长期模拟记录和 522 项自动化测试；人口结构、协作与整体叙事仍须持续验证</td></tr>
+                            <tr><td>IF</td><td>小说人物能否按当时经历与场景信息作出不同反应</td><td>人物阶段档案、观察与反应链、规则执行、固定对白、限知叙事与审查</td><td>E13 局部结构验收通过；E02 完整叙事未通过，开放场景泛化尚未证明</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="loop">共同的运行闭环</h3>
+                <div class="highlight-box">
+                    <p><strong>场景状态与可见信息 → 人物经历和记忆召回 → 判断、情绪与计划 → 行动提案 → 规则校验和真实执行 → 权威事件记录 → 个人记忆与关系反馈 → 下一次决策和人物视角叙事。</strong></p>
+                    <p>模型生成的意图、承诺和文字不会自动变成世界事实。发起协作、对方接受、开始行动和完成交割是不同事件；同样，人物想救人不代表救援已经发生。事实账本与个人认识分开，人物可以误解事实，但不能让主观记忆覆盖世界结果。</p>
+                </div>
+
+                <h3 id="tnw">TNW：把家园生活与生存竞赛放进同一个世界</h3>
+                <p>TNW 的起点是 AIWorld 家园与竞技场组成的可玩原型。家园负责日常生存、人口和关系，赛事把居民带入资源有限、空间收缩的竞争环境。赛后，居民按规则回流、成为 Ghost 或永久离场。观众能看到的信息通过独立通道呈现，不回灌给参赛 Agent。</p>
+                <p>项目先用行为树和确定性逻辑保证离线玩法可运行，之后加入可选的 BYOK 大语言模型通道。模型提出策略意图，执行层仍检查行动合法性、路径、距离和生存条件。后来更严格的历史模拟分支要求缺少 LLM 或输出非法时暂停并保留检查点，不使用行为树替代角色决策。这两种运行模式服务不同验证目标。</p>
+                <p>TNW 每年年末按 50% 概率决定是否征召，连续三年未触发时第四年保底发生；每届固定征召 12 名合格普通居民，Ghost 数量不改变名额。Ghost 群体击杀达到初始普通参赛人数的一半、普通参赛者清零且至少一名 Ghost 存活时获胜。规则中的身份、计数、回归和奖励由世界状态裁决。</p>
+                <div class="info-grid">
+                    <div class="info-item"><strong>双世界身份连续</strong><span>居民在家园与赛场之间切换，使用稳定身份和可追踪经历。</span></div>
+                    <div class="info-item"><strong>规则负责裁决</strong><span>模型提出行动，世界规则决定资格、代价、结果与身份变化。</span></div>
+                    <div class="info-item"><strong>观战信息隔离</strong><span>转播和评审事件不泄漏给角色，避免全知视角污染决策。</span></div>
+                    <div class="info-item"><strong>复杂身份有后果</strong><span>Ghost、脱离、SC 和管理员权限各自有明确状态与限制。</span></div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead><tr><th>原型问题</th><th>调整</th><th>验证边界</th></tr></thead>
+                        <tbody>
+                            <tr><td>12 人家园沿用小规模资源节点，食物不足</td><td>扩充节点数量和分布，并用无画面运行检查 12 人存活与资源变化</td><td>该早期固定布局结果不等于后来的 24 人生态已经校准</td></tr>
+                            <tr><td>参赛者出生点重叠，开局立即近战淘汰</td><td>按参赛者分配出生环并加入有限种子扰动</td><td>某历史种子从约 15 秒延长到 514 秒，单种子不代表对局时长分布</td></tr>
+                            <tr><td>场景切换后继续访问已销毁实体</td><td>家园、竞技场和过渡阶段使用明确切换状态与重绑定</td><td>以场景切换截图、运行时错误与生命周期测试验证</td></tr>
+                            <tr><td>居民身份与局间记忆引用断裂</td><td>以稳定居民身份连接家园和比赛状态，隔离 Ghost 副本</td><td>检查赛后记忆、信念和 Ghost 身份是否仍可查询</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>早期某轮真实引擎的跨局记忆验收记录 116 项通过；后续工程阶段分别记录过 330 项快速测试与 85 项长期测试。它们对应不同版本，不能相加当成同一套当前测试总数。固定种子与实际浏览器验收证明原型运行路径可用，还不能证明长期玩法乐趣、公平性或 LLM 策略质量。</p>
+
+                <h3 id="iwish">IWish：从单局对抗扩展为多年居民社会</h3>
+                <p>IWish 把居民放进从 Y0 留存前史、从 Y13 春季开局的连续世界。居民出生、成长、衰老和死亡，经历季节、资源压力、家庭与社会关系，并按规则进入 TNW。MBTI 和天赋作为稳定先天属性；情绪、技能、关系、信念和计划则受具体经历与环境影响。</p>
+                <p>世界事件账本保存参与者、目击者、场景、可见性、因果和结果。个人记忆从事件派生，区分亲历、目击、转述、反思与推断，并按相关性、新鲜度、重要性和来源可信度召回。居民只使用自己能看到或听到的信息。Story Agent 根据人物视角描写已发生事件，空间中的人、物件、距离和可见动作可成为感知与联想的依据。</p>
+                <p>正式长程由 DeepSeek LLM 负责重要决策、规划与反思。居民不必每一帧请求模型，新的威胁、资源变化、计划失败、有效对话、重要记忆或计划到期会触发重新判断。一个仍然可执行的计划可以连续推进数个动作。行动执行端校验库存、距离、冷却、对象和世界状态，模型输出本身不视为成功结果。</p>
+                <p>SC 负责从愿望目标反推事件步骤、依赖与验收条件，Administrator 监督世界合理性、人口和已授权的长期引导。愿望计划必须尊重城墙、寿命、资源和赛事规则；拒绝愿望后，居民仍可重新表述或放弃，不会静默扣掉机会。Y33–Y34 的 TNW 互证线已经形成私下讨论、组织、征询、联署和向管理员提交诉求等事件；实体共同对稿、完成证词与制度改变仍未发生，不能算作愿望达成。</p>
+                <p>玩家可与任意居民单独对话。玩家对话存放在隔离的记忆空间，只在同一居民下次与玩家交谈时召回，并随游戏时间流逝逐渐淡忘；它不会反向写入居民之间的现实记忆或事件。</p>
+
+                <h3 id="history">多年模拟中暴露的问题与迭代</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead><tr><th>历史阶段</th><th>主要探索</th><th>暴露的问题</th><th>机制调整方向</th></tr></thead>
+                        <tbody>
+                            <tr><td>Y0–Y12</td><td>生存、出生、技能、协作、自然寿命与前两届 UHC</td><td>早期规则历史和模型分支容易混记，记忆来源不够清楚</td><td>固定正式开局检查点，保留历史分支和赛事来源</td></tr>
+                            <tr><td>Y13–Y20</td><td>严格 LLM 运行、人口恢复、对话和 Story Agent</td><td>库存虚报、危险后不重规划、念头不落行为、重复发言和关系叙事混乱</td><td>执行前核验状态，失败触发重规划；对话记录送达与回复；关系和家庭按事件核验</td></tr>
+                            <tr><td>Y21–Y28</td><td>空间感知、上下文拆分、协作、生育与人口年龄结构</td><td>上下文过长、交谈多而无交割、集中出生导致年龄结构偏斜</td><td>按场景与任务组织上下文；协作以真实交割结案；按年龄组和出生间隔调整引导</td></tr>
+                            <tr><td>Y29–Y32</td><td>记忆证据、计划因果、长线人物和剧情导演</td><td>反思重复、计划依据不明、跨场景记忆串线</td><td>场景标签、事件引用审计、记忆来源与人物认知边界</td></tr>
+                            <tr><td>Y33–Y34</td><td>居民组织、私下讨论、联署与实时记录</td><td>提交诉求不等于行动完成，网页需跟随实际检查点更新</td><td>分别记录收到、回应、联署、提交和后续行动，不把计划写作既成事实</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>当前报告检查点约有 24 名家园居民和 2 名留场 Ghost。家园年龄组为儿童 2、少年 5、成年 8、老年 9，仍偏老。人口总数达到目标附近，不代表年龄结构已稳定。Y33–Y34 的组织和观察实验估算 ¥36.03，覆盖的是特定续跑目录；这不是项目全部分支的总费用，也不是供应商最终账单。</p>
+
+                <h3 id="if">IF：把人物行为放回小说规则和具体章回</h3>
+                <p>IF 继续追问：小说人物在当时知道什么、能看到什么，既往经历怎样影响注意、解释、情绪和行动？验证重点不是模仿句式，而是让不同人物在同一场景下根据不同经历和关系作出不同反应。先建立场景和事件，再从一个人物限知视角叙述；事件记录和故事正文分开。</p>
+                <p>人物材料尝试区分原文事实、稳定倾向与待验证外推。角色档案按章回阶段保存，避免把后期经历泄漏给早期人物。场景中的对白绑定具体说话人，人物私人想法只归属本人。故事合成按事件顺序与人物焦点组织，检查台词、动作、因果、视角和重复。</p>
+
+                <h3 id="evidence">原文回放结果：局部通过与明确失败</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead><tr><th>场景</th><th>验证内容</th><th>实际结果</th></tr></thead>
+                        <tbody>
+                            <tr><td>E13 告别，第 1217 章</td><td>齐夏与陈俊南通过“盾”、朋友和告别约定确认关系变化</td><td>一次完整运行 62 回合、59 段；29 条对白均绑定正确说话人。结构验收通过，但人工阅读仍发现重复解释、衔接生硬和摘要感</td></tr>
+                            <tr><td>E02 救援，第 42 章</td><td>小眼镜因旧恩求助，准备冒险；齐夏阻止并推进救援</td><td>完整叙事验收未通过。仍出现重复“被拦”动作、无依据的身体动作、把打算写成已执行行动、主语与视角不清</td></tr>
+                            <tr><td>E01、E05、E06</td><td>规则争论、追踪中的照顾与保护、群像站位和可见性</td><td>有对应场景切片和局部自动检查，不构成全书人物盲测</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>固定台词从事件账本按说话人生成，避免模型将台词错挂给另一角色。反应结构拆分为注意焦点、情境解释、情绪、行动冲动、想法、身体动作和预期结果。E13 的 29/29 是结构化对白绑定结果，不等于小说级人物塑造和文学质量已经通过。E02 的失败则保留为反例，用来定位事件编码、分段摘要、叙事视角和审核规则之间的边界问题。</p>
+                <div class="highlight-box">
+                    <h4>原文场景检验得到的具体差异</h4>
+                    <p>E13 的人物关系段落把陈俊南的“还需要我做什么”读作对关系位置的确认，并以“别死了”回应。说话人和关键动作能够对上事件记录，但成稿仍反复解释朋友关系和“盾”的含义，出现总结式的重复。</p>
+                    <p>E02 的合成曾在相邻段落重复同一次“被拦”的动作，补出账本没有的“稳住身子”，还把“打算问清楚”写成已经发生的行动。这些不是单纯的遣词问题，而是事件事实、人物冲动、实际动作与叙事视角之间的边界没有守住。</p>
+                </div>
+
+                <h3 id="problems">问题定位：从修提示词转向修运行闭环</h3>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead><tr><th>表面问题</th><th>根因</th><th>处理与剩余边界</th></tr></thead>
+                        <tbody>
+                            <tr><td>居民挨饿却不求生</td><td>错误库存计划能继续执行，空手归来和危险状态没有及时反馈</td><td>执行端核库存，失败、饥饿与伤害触发重规划；长程人口稳定性仍需观察</td></tr>
+                            <tr><td>反复说同一句话</td><td>送达/回复状态不清，重试被当成新交流，缺少说话耗时与冷却</td><td>以交流事件、回复状态、幂等标记、时间和语义去重约束；语义重复仍需审查</td></tr>
+                            <tr><td>协作有对话却无成果</td><td>提议、接受、准备、会合和物品交割没有闭合</td><td>分阶段核验并以真实交割结案，不以口头答应计作完成</td></tr>
+                            <tr><td>有生育想法却没有出生</td><td>抽象念头没有转成对象明确的行动，人口引导忽略年龄结构</td><td>把双方意愿、准备、执行和出生分开记录，并按年龄队列安排节奏；集中出生仍可能造成偏斜</td></tr>
+                            <tr><td>记忆和反思重复</td><td>定时反思未要求新证据，历史和主观推断混在一起</td><td>绑定新记忆、主题和来源，保留亲历/目击/转述/推断类别；叙事仍可能语义复述</td></tr>
+                            <tr><td>空间叙事补写动作</td><td>写作模型用常见描写填补事件账本和可见观察的缺项</td><td>增加周边人物、物品、距离与可见性，动作回连事件证据；叙事质量仍需人工逐段核对</td></tr>
+                            <tr><td>LLM 上下文过长</td><td>人物、全量历史、关系、场景与任务一次拼接</td><td>按场景、人物视角和任务拆分请求，只召回相关记忆，并以输出质量评估成本收益</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 id="results">当前成果与边界</h3>
+                <div class="info-grid">
+                    <div class="info-item"><strong>已经形成</strong><span>双世界玩法原型、多年居民模拟、事件账本、个人记忆与信息隔离、规则执行、续跑和局部小说场景回放。</span></div>
+                    <div class="info-item"><strong>测试证据</strong><span>IWish 当前报告记录 522 项自动化测试通过；测试通过说明代码路径满足断言，不代表所有叙事质量通过。</span></div>
+                    <div class="info-item"><strong>仍需验证</strong><span>IWish 人口年龄结构与整体交流质量、TNW 长期公平和乐趣、IF 人物差异与原文外场景泛化。</span></div>
+                    <div class="info-item"><strong>明确反例</strong><span>IF E02 完整叙事未通过；累计 API 总实付费用未形成覆盖所有分支的统一账本。</span></div>
+                </div>
+                <p>最终成果是一套持续发展的世界模拟与人物叙事实验系统。已落地的是世界状态、记忆权限、规则裁决、事件记录、续跑和局部场景回放等基础能力。TNW 长期体验、IWish 稳定社会生态，以及 IF 达到小说级人物辨识与开放叙事，仍未被充分证明。评价故事时需要同时查看原始事件、人物当时可知信息、模型输出和人工审读，不能把结构检查通过等同于叙事达标。</p>
+
+                <h3>查看与体验</h3>
+                <div class="project-cta">
+                    <a href="http://127.0.0.1:8787/public/" target="_blank" rel="noopener noreferrer"><i class="fas fa-book-open"></i> 查看 IWish / IF 实时记录</a>
+                    <a href="https://zaohua.qq.com/app/share.html?game_id=01a1d526-e287-7956-92ba-d031d6e84242" target="_blank" rel="noopener noreferrer"><i class="fas fa-gamepad"></i> 进入 TNW 造化工坊</a>
+                </div>
+                <p class="link-note">实时记录页面使用本机地址 127.0.0.1:8787，仅在运行 IWish 本地服务的设备上可访问。</p>
+            </section>
+        </article>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="index.html">首页</a><a href="portfolio.html">作品集</a>
+            <a href="portfolio-xuniversity.html">X University</a><a href="portfolio-world-narrative.html">TNW · IWish · IF</a>
+            <a href="portfolio-memory.html">记忆涌现</a><a href="portfolio-train.html">Train</a>
+            <a href="portfolio-bubble.html">泡泡</a><a href="portfolio-echo.html">ECHO</a>
+            <a href="portfolio-ggj.html">伢</a><a href="portfolio-yanyun.html">燕云十六声</a>
+            <a href="portfolio-tomodachi.html">Tomodachi Life</a>
+        </div>
+        <p>&copy; 2026 Rayne. 游戏策划、AI技术策划 作品集</p>
+    </footer>
+    <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+    <script src="script.js?v=20260924e"></script>
+</body>
+</html>
