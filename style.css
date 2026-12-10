@@ -200,7 +200,7 @@ img {
     border-radius: 50%;
     overflow: hidden;
     border: 3px solid rgba(52,152,219,0.25);
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -605,7 +605,7 @@ img {
     position: relative;
     width: 300px;
     flex-shrink: 0;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #fff;
     /* min-height 而非 height：flex 行默认 align-items:stretch，
        用 min-height 才能让封面随卡片高度一起拉伸，
        否则正文比 200px 高时封面下方会露出白边 */
@@ -629,7 +629,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #e9efeb;
+    background: #fff;
 }
 
 .project-type-wordmark {
@@ -655,8 +655,7 @@ img {
     transform: scale(1.05);
 }
 
-/* 注：`.work-list-cover.tomodachi` 的粉色渐变占位已移除 —— 该卡片现在使用真实封面图
-   img/tomodachi/cover.jpg，底色由 .work-list-cover 的通用渐变兜底。 */
+/* 项目封面在图片完成加载前使用白色占位底。 */
 
 .work-category-tag {
     position: absolute;
